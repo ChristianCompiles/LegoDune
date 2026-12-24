@@ -4,6 +4,9 @@
 #include "GameFramework/Character.h"
 #include "MyProjectCharacter.generated.h"
 
+class USpringArmComponent;
+class UCameraComponent;
+
 /** The two playable characters in the vertical slice. */
 UENUM(BlueprintType)
 enum class EMyProjectCharacterRole : uint8
@@ -14,8 +17,8 @@ enum class EMyProjectCharacterRole : uint8
 
 /**
  * Base character for the Dune LEGO-style slice.
- * Blueprint subclasses set the role and tuning; character switching
- * is implemented in the controller/manager, not here.
+ * Blueprint subclasses set the role and tuning. Character switching
+ * is handled by AMyProjectPlayerController.
  */
 UCLASS(Abstract, Blueprintable)
 class MYPROJECT_API AMyProjectCharacter : public ACharacter
@@ -32,6 +35,14 @@ public:
 	/** Display name shown in the switch UI. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Character")
 	FText DisplayName;
+
+	/** Third-person camera boom. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
+	TObjectPtr<USpringArmComponent> CameraBoom;
+
+	/** Follow camera attached to the boom. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
+	TObjectPtr<UCameraComponent> FollowCamera;
 
 	/** Called when this character becomes the player's active pawn. */
 	UFUNCTION(BlueprintNativeEvent, Category = "Character")
