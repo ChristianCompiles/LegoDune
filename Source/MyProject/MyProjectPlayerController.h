@@ -38,6 +38,14 @@ public:
 	UPROPERTY(BlueprintReadOnly, Category = "Studs")
 	int32 StudCount = 0;
 
+	/** Set once any character reaches the level goal. */
+	UPROPERTY(BlueprintReadOnly, Category = "Goal")
+	bool bLevelComplete = false;
+
+	/** Mark the level as complete. Called by AMyProjectGoal. */
+	UFUNCTION(BlueprintCallable, Category = "Goal")
+	void MarkLevelComplete();
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void SetupInputComponent() override;

@@ -53,6 +53,11 @@ void AMyProjectPlayerController::StrikeActive()
 	}
 }
 
+void AMyProjectPlayerController::MarkLevelComplete()
+{
+	bLevelComplete = true;
+}
+
 void AMyProjectPlayerController::ActivateIndex(int32 Index)
 {
 	if (!Roster.IsValidIndex(Index))
