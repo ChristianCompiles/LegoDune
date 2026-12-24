@@ -6,6 +6,7 @@
 
 class USpringArmComponent;
 class UCameraComponent;
+class UInputComponent;
 
 /** The two playable characters in the vertical slice. */
 UENUM(BlueprintType)
@@ -68,4 +69,17 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void Strike();
+
+protected:
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+
+private:
+	/** Move along the camera's forward direction (W/S). */
+	void MoveForward(float Value);
+	/** Move along the camera's right direction (A/D). */
+	void MoveRight(float Value);
+	/** Mouse horizontal look. */
+	void Turn(float Value);
+	/** Mouse vertical look. */
+	void LookUp(float Value);
 };

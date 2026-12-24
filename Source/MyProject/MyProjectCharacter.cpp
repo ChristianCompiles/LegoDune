@@ -4,6 +4,8 @@
 #include "Camera/CameraComponent.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/World.h"
+#include "Components/InputComponent.h"
+#include "GameFramework/Controller.h"
 #include "CollisionQueryParams.h"
 
 AMyProjectCharacter::AMyProjectCharacter()
@@ -55,4 +57,42 @@ void AMyProjectCharacter::Strike()
 			}
 		}
 	}
+}
+
+void AMyProjectCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	PlayerInputComponent->BindAxis(TEXT("MoveForward"), this, &AMyProjectCharacter::MoveForward);
+	PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &AMyProjectCharacter::MoveRight);
+	PlayerInputComponent->BindAxis(TEXT("Turn"), this, &AMyProjectCharacter::Turn);
+	PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &AMyProjectCharacter::LookUp);
+}
+
+void AMyProjectCharacter::MoveForward(float Value)
+{
+	if (Controller && Value != 0.f)
+	{
+		const FRotator YawRotation(0.f, Controller->GetControlRotation().Yaw, 0.f);
+		AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X), Value);
+	}
+}
+
+void AMyProjectCharacter::MoveRight(float Value)
+{
+	if (Controller && Value != 0.f)
+	{
+		const FRotator YawRotation(0.f, Controller->GetControlRotation().Yaw, 0.f);
+		AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y), Value);
+	}
+}
+
+void AMyProjectCharacter::Turn(float Value)
+{
+	AddControllerYawInput(Value);
+}
+
+void AMyProjectCharacter::LookUp(float Value)
+{
+	AddControllerPitchInput(Value);
 }
