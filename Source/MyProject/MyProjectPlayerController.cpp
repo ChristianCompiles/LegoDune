@@ -26,6 +26,7 @@ void AMyProjectPlayerController::SetupInputComponent()
 	if (InputComponent)
 	{
 		InputComponent->BindKey(EKeys::Tab, IE_Pressed, this, &AMyProjectPlayerController::SwitchCharacter);
+		InputComponent->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &AMyProjectPlayerController::StrikeActive);
 	}
 }
 
@@ -37,6 +38,19 @@ void AMyProjectPlayerController::SwitchCharacter()
 	}
 
 	ActivateIndex((ActiveIndex + 1) % Roster.Num());
+}
+
+void AMyProjectPlayerController::AddStuds(int32 Amount)
+{
+	StudCount += Amount;
+}
+
+void AMyProjectPlayerController::StrikeActive()
+{
+	if (AMyProjectCharacter* Active = Cast<AMyProjectCharacter>(GetPawn()))
+	{
+		Active->Strike();
+	}
 }
 
 void AMyProjectPlayerController::ActivateIndex(int32 Index)

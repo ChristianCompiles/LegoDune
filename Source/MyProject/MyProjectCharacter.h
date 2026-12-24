@@ -44,6 +44,14 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	TObjectPtr<UCameraComponent> FollowCamera;
 
+	/** Distance in front of the character where a strike lands. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
+	float StrikeReach = 150.f;
+
+	/** Radius of the strike area. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
+	float StrikeRadius = 150.f;
+
 	/** Called when this character becomes the player's active pawn. */
 	UFUNCTION(BlueprintNativeEvent, Category = "Character")
 	void OnActivated();
@@ -53,4 +61,11 @@ public:
 	UFUNCTION(BlueprintNativeEvent, Category = "Character")
 	void OnDeactivated();
 	virtual void OnDeactivated_Implementation();
+
+	/**
+	 * Melee strike. Only the Fremen can break bricks; the Bene Gesserit does nothing.
+	 * Breaks every AMyProjectBreakable in the strike area.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Combat")
+	void Strike();
 };
