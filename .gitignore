@@ -1,0 +1,20 @@
+# Unreal Engine generated folders
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.suo
+*.VC.db
+*.VC.opendb
+*.user
+*.sdf
+
+# Editor and OS junk
+.DS_Store
+Thumbs.db
+
+# Local environment
+.claude/settings.local.json
+.mcp.json
